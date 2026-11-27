@@ -69,18 +69,17 @@ export default function Home() {
             <img {...{ [R]: "" }} src={IMG.female960} width={960} height={640} alt="Kandang Assa Bird Farm (foto contoh)" loading="lazy" className="aspect-[4/3] w-full rounded-[28px] bg-mint-200 object-cover" />
             <div {...{ [R]: "" }}>
               <h3 className="text-[22px] font-semibold">Tentang kami</h3>
-              <p className="mb-6 mt-3.5 max-w-[62ch]">Berawal dari hobi dan coba-coba, Assa Bird Farm tumbuh selama 5-6 tahun menjadi penangkaran dengan banyak kandang. Burung kami berasal dari indukan sendiri, dengan trah yang jelas dari generasi ke generasi. Dikelola oleh Bapak Prastyono bersama keluarga.</p>
-              <WaLink className="btn btn-wa" message={MSG.hello}><Icon n="wa" />Chat WhatsApp</WaLink>
+              <p className="mt-3.5 max-w-[62ch]">Berawal dari hobi dan coba-coba, Assa Bird Farm tumbuh selama 5-6 tahun menjadi penangkaran dengan banyak kandang. Burung kami berasal dari indukan sendiri, dengan trah yang jelas dari generasi ke generasi. Dikelola oleh Bapak Prastyono bersama keluarga.</p>
             </div>
           </div>
         </section>
 
         <section className="sec wrap">
-          <div className="grid lg:grid-cols-2" data-reveal-group>
+          <div className="grid grid-cols-2" data-reveal-group>
             {[[`5-6`, "Tahun<br>beternak"], [`${visibleBirds.length}`, "Burung<br>tersedia"]].map(([n, l], i) => (
-              <div key={i} {...{ [R]: "" }} className="flex items-start gap-3 border-t border-line py-7 lg:border-0 lg:border-l lg:px-10 lg:py-0 lg:first:border-l-0 lg:first:pl-0">
-                <b className="text-[72px] font-medium leading-none tracking-[-.04em] text-ink-950 lg:text-[128px]">{n}<sup className="align-top text-[.35em]">+</sup></b>
-                <small className="pt-2 text-sm leading-[1.4] text-ink-500" dangerouslySetInnerHTML={{ __html: l }} />
+              <div key={i} {...{ [R]: "" }} className={`flex flex-col gap-1 border-t border-line py-6 lg:flex-row lg:items-start lg:gap-3 lg:border-0 lg:border-l lg:px-10 lg:py-0 lg:first:border-l-0 lg:first:pl-0 ${i === 1 ? "border-l pl-5 lg:pl-10" : ""}`}>
+                <b className="text-[52px] font-medium leading-none tracking-[-.04em] text-ink-950 sm:text-[64px] lg:text-[128px]">{n}<sup className="align-top text-[.35em]">+</sup></b>
+                <small className="text-sm leading-[1.4] text-ink-500 lg:pt-2" dangerouslySetInnerHTML={{ __html: l }} />
               </div>
             ))}
           </div>
@@ -106,21 +105,21 @@ export default function Home() {
           </div>
           <div className="mt-10">
             <Expandable
-              trackClass="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 lg:mx-0 lg:px-0"
-              allClass="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
-              more="Lihat semua burung" less="Tampilkan lebih sedikit" prevLabel="Burung sebelumnya" nextLabel="Burung berikutnya">
+              trackClass="no-scrollbar flex touch-pan-y snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden pt-1 pb-2"
+              allClass="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
+              more="Lihat semua burung" less="Tampilkan lebih sedikit" prevLabel="Burung sebelumnya" nextLabel="Burung berikutnya" replayOnExpand>
               {visibleBirds.map((b) => {
                 const n = `Murai batu #${b.code}`;
                 return (
-                  <article key={b.id} {...{ [R]: "" }} className="group flex shrink-0 basis-[78%] snap-center flex-col items-center gap-3 rounded-[20px] border border-line bg-white p-5 text-center transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift sm:basis-[46%] lg:basis-[calc((100%-48px)/4)]">
-                    <h3 className="text-xl font-semibold">{n}</h3>
+                  <article key={b.id} {...{ [R]: "" }} className="group flex shrink-0 basis-[calc((100%-16px)/2)] snap-start flex-col items-center gap-2 rounded-[20px] border border-line bg-white p-3 text-center transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lift sm:basis-[calc((100%-32px)/3)] sm:gap-3 sm:p-5 lg:basis-[calc((100%-48px)/4)]">
+                    <h3 className="text-base font-semibold leading-tight sm:text-xl">{n}</h3>
                     <div className="aspect-[3/2] w-full overflow-hidden rounded-t-full rounded-b-[20px] bg-mint-200">
                       <img src={b.image} style={{ objectPosition: b.pos }} width={500} height={333} alt={`${n} (foto contoh)`} loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     </div>
-                    <span className="chip">{b.phase}</span>
-                    <p className="text-sm leading-normal text-ink-500">{b.sex}{b.ring ? " · Ring ada" : ""} · {b.lineage}</p>
-                    <small className="text-[13px] font-medium text-green-700">Hubungi untuk harga</small>
-                    <WaLink className="btn btn-wa mt-auto !min-h-12 w-full" message={MSG.bird(n)}>Tanya burung ini</WaLink>
+                    <span className="chip !px-2 !text-[11px] sm:!px-3 sm:!text-[13px]">{b.phase}</span>
+                    <p className="text-xs leading-snug text-ink-500 sm:text-sm sm:leading-normal">{b.sex}{b.ring ? " · Ring ada" : ""} · {b.lineage}</p>
+                    <small className="text-[11px] font-medium text-green-700 sm:text-[13px]">Hubungi untuk harga</small>
+                    <WaLink className="btn btn-wa mt-auto !min-h-11 w-full !px-2 text-xs sm:!min-h-12 sm:!px-[26px] sm:text-sm" message={MSG.bird(n)}>Tanya burung ini</WaLink>
                   </article>
                 );
               })}
@@ -132,13 +131,13 @@ export default function Home() {
         <section id="rawat" className="sec bg-sage-100">
           <div className="wrap">
             <h2 className="h2 text-center" {...{ [R]: "" }}>Cara kami merawat burung</h2>
-            <div className="mt-10 grid gap-4 lg:grid-cols-2 lg:items-stretch" data-reveal-group>
+            <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:items-stretch" data-reveal-group>
               {[steps.slice(0, 2), steps.slice(2)].map((pair, k) => (
-                <div key={k} {...{ [R]: "" }} className="rounded-[20px] border border-line bg-white px-6 lg:flex lg:flex-col lg:justify-around lg:px-8">
+                <div key={k} {...{ [R]: "" }} className="rounded-[20px] border border-line bg-white px-3 sm:px-6 lg:flex lg:flex-col lg:justify-around lg:px-8">
                   {pair.map((s) => (
-                    <div key={s.n} className="grid gap-5 border-line py-7 not-first:border-t lg:grid-cols-[1fr_168px] lg:items-center lg:gap-7 lg:py-8">
-                      <div><span className="chip">Langkah {s.n}</span><h3 className="mb-1.5 mt-3 text-xl font-semibold">{s.t}</h3><p className="text-[15px]">{s.d}</p></div>
-                      <img src={s.img} width={500} height={333} alt="" loading="lazy" className="aspect-[3/2] w-full rounded-2xl bg-mint-200 object-cover lg:aspect-square" />
+                    <div key={s.n} className="grid gap-3 border-line py-5 not-first:border-t sm:gap-5 sm:py-7 lg:grid-cols-[1fr_168px] lg:items-center lg:gap-7 lg:py-8">
+                      <div><span className="chip !px-2 !text-[11px] sm:!px-3 sm:!text-[13px]">Langkah {s.n}</span><h3 className="mb-1.5 mt-3 text-base font-semibold leading-tight sm:text-xl">{s.t}</h3><p className="text-[13px] sm:text-[15px]">{s.d}</p></div>
+                      <img src={s.img} width={500} height={333} alt="" loading="lazy" className="aspect-[3/2] w-full rounded-xl bg-mint-200 object-cover sm:rounded-2xl lg:aspect-square" />
                     </div>
                   ))}
                 </div>
@@ -170,11 +169,11 @@ export default function Home() {
           <div className="mt-10">
             <Expandable
               auto
-              trackClass="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 lg:mx-0 lg:px-0"
+              trackClass="no-scrollbar flex touch-pan-y snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden"
               allClass="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
               more="Lihat semua ulasan" less="Tampilkan lebih sedikit" prevLabel="Ulasan sebelumnya" nextLabel="Ulasan berikutnya">
               {reviews.map((t, i) => (
-                <figure key={i} {...{ [R]: "" }} className="shrink-0 basis-[86%] snap-start rounded-[20px] border border-line bg-white p-6 sm:basis-[60%] lg:basis-[calc(50%-8px)]">
+                <figure key={i} {...{ [R]: "" }} className="shrink-0 basis-full snap-start rounded-[20px] border border-line bg-white p-6 sm:basis-[calc((100%-16px)/2)]">
                   <Icon n="qt" className="!size-7 text-green-700" />
                   <p className="my-3 mb-4 text-ink-950">{t}</p>
                   <small className="text-sm text-ink-500">Pembeli Assa Bird Farm</small>
@@ -210,8 +209,8 @@ export default function Home() {
               <p className="mt-3 max-w-[40ch]">Jawaban singkat seputar burung dan kandang kami. Pertanyaan lain? Tanya langsung lewat WhatsApp.</p>
             </div>
             <div {...{ [R]: "" }}>
-              {faqs.map(([q, a], i) => (
-                <details key={q} open={i === 0} className="group mb-3 rounded-2xl border border-line bg-white open:bg-paper">
+              {faqs.map(([q, a]) => (
+                <details key={q} className="group mb-3 rounded-2xl border border-line bg-white open:bg-paper">
                   <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between px-5 text-[17px] font-semibold text-ink-950 after:text-2xl after:font-normal after:transition-transform after:duration-200 after:content-['+'] group-open:after:rotate-45 [&::-webkit-details-marker]:hidden">{q}</summary>
                   <p className="px-5 pb-5">{a}</p>
                 </details>
