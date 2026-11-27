@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-sm: 600px;
+  --font-sans: var(--font-hanken), Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-green-900: #003A0B;
+  --color-green-700: #1F6B2E;
+  --color-green-500: #3DAA5C;
+  --color-mint-100: #DFF7E1;
+  --color-mint-200: #D1F9D5;
+  --color-sage-100: #E9EADA;
+  --color-olive-100: #E5E7CB;
+  --color-paper: #F6F7F2;
+  --color-line: #E3E6DA;
+  --color-ink-950: #0E0F08;
+  --color-ink-700: #4A4F44;
+  --color-ink-500: #6B7064;
+  --color-wa: #25D366;
+  --color-wa-hover: #1EBE5A;
+  --color-on-wa: #00290A;
+  --color-logo-red: #DE261C;
+  --shadow-float: 0 12px 32px -10px rgba(0, 58, 11, .28);
+  --shadow-lift: 0 10px 28px -12px rgba(0, 58, 11, .18);
+  --ease-out-soft: cubic-bezier(.2, .7, .2, 1);
+  --animate-rise: rise .7s var(--ease-out-soft) both;
+  --animate-settle: settle 1.8s ease-out both;
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes settle { from { transform: scale(1.08); } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { @apply bg-white font-sans text-base leading-[1.65] text-ink-700 antialiased; }
+  img { @apply block max-w-full; }
+  h1, h2, h3 { @apply text-balance text-ink-950; letter-spacing: -.025em; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-green-700); outline-offset: 3px; }
+}
+
+@layer components {
+  .wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+  .sec { @apply py-[72px] lg:py-[120px]; }
+  .h2 { @apply text-[30px] font-medium leading-[1.1] lg:text-5xl; }
+  .ic { @apply size-[22px] fill-none stroke-current; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .btn { @apply inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2.5 rounded-full border-0 px-[26px] font-semibold transition-[transform,background-color,color] duration-150 active:translate-y-px; }
+  .btn-wa { @apply bg-wa text-on-wa hover:bg-wa-hover; }
+  .btn-wa:hover .ic { transform: rotate(-8deg) scale(1.1); }
+  .btn .ic { transition: transform .2s var(--ease-out-soft); }
+  .btn-dk { @apply bg-ink-950 text-white hover:bg-green-900; }
+  .btn-ol { @apply border-[1.5px] border-white text-white hover:bg-white hover:text-green-900; }
+  .chip { @apply rounded-full bg-mint-100 px-3 py-1 text-[13px] font-semibold text-green-900; }
+  .arb { @apply grid size-12 cursor-pointer place-items-center rounded-full border-[1.5px] border-ink-950 bg-white text-ink-950 transition-[background-color,color,opacity] hover:enabled:bg-ink-950 hover:enabled:text-white disabled:cursor-default disabled:opacity-30; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .statement { background: linear-gradient(180deg, var(--color-ink-950), var(--color-ink-950) 60%, #8A8F82); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .torn-bottom::after, .torn-top::before {
+    content: ""; position: absolute; left: 0; right: 0; height: 24px; background-size: 240px 24px; background-repeat: repeat-x; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V10L12 6 24 11 38 5 52 10 66 4 80 9 96 5 110 11 126 6 140 10 156 4 170 9 186 5 200 11 216 6 228 10 240 10V24Z' fill='%23fff'/%3E%3C/svg%3E");
+  }
+  .torn-bottom::after { bottom: -1px; }
+  .torn-top::before { top: -1px; transform: scaleY(-1); }
+}
+
+/* ---- Motion: ringan, hanya transform dan opacity ---- */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-revealed]) { opacity: 0; transform: translateY(24px); }
+}
+
+/* Paralaks hero dan bilah progres gulir: CSS murni (tanpa JavaScript), hanya di browser yang mendukung */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-media { animation: parallax linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
+    .progress { animation: grow linear both; animation-timeline: scroll(root); }
+    @keyframes parallax { to { transform: translateY(80px); } }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}
+.progress { display: none; }
+@supports (animation-timeline: scroll()) { .progress { display: block; } }
+
+/* Akordeon FAQ membuka halus (Chrome dan Safari baru; browser lain membuka langsung) */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; overflow: clip; transition: block-size .3s var(--ease-out-soft), content-visibility .3s allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
