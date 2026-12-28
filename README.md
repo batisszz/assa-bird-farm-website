@@ -1,53 +1,61 @@
-# Assa Bird Farm: website landing page (statis)
+# Assa Bird Farm 🐦
 
-Next.js + TypeScript + Tailwind CSS v4, diekspor menjadi **situs statis murni**: tanpa server, tanpa database, tanpa panel admin, tanpa login. Hasil build berupa folder `out/` berisi HTML, CSS, dan JavaScript kecil yang bisa dipasang di hosting statis mana pun.
+Website resmi **Assa Bird Farm** — penangkaran murai batu di Sapuran, Wonosobo, Jawa Tengah.
 
-## Menjalankan di komputer sendiri
+Lebih dari 5 tahun beternak murai batu dari indukan sendiri dengan trah yang jelas. Website ini dibuat supaya calon pembeli bisa mengenal kandang, melihat koleksi burung, membaca ulasan pembeli, dan langsung menghubungi kami lewat WhatsApp.
+
+![Assa Bird Farm](public/og.jpg)
+
+## ✨ Yang ada di website
+
+- **Koleksi burung** — galeri murai batu dengan foto beresolusi adaptif dan tampilan foto lebih besar.
+- **Tentang kandang** — cerita singkat penangkaran yang dikelola Bapak Prastyono bersama keluarga.
+- **Cara perawatan** — empat langkah perawatan burung dari pemilihan indukan sampai pemeriksaan sebelum diserahkan.
+- **Prestasi & testimoni** — galeri prestasi dan ulasan pembeli.
+- **Lokasi** — peta kandang di Sapuran, Wonosobo, lengkap dengan alamat dan jam buka.
+- **FAQ** — pertanyaan umum seputar harga, garansi, ring, dan cara membeli.
+- **Form cepat** — isi nama, alamat, dan minat, lalu otomatis diarahkan ke chat WhatsApp.
+- **Tombol WhatsApp** — selalu tersedia di semua halaman.
+
+## 📱 Nyaman di semua perangkat
+
+- Tampilan responsif untuk HP, tablet, dan desktop.
+- Navigasi menu mobile yang aksesibel dan mudah ditutup.
+- Animasi ringan yang otomatis mati saat pengguna memilih *kurangi gerakan*.
+- Gambar WebP dengan ukuran yang disesuaikan layar supaya cepat dimuat.
+- SEO lengkap: metadata, Open Graph, sitemap, robots.txt, JSON-LD, dan manifest PWA.
+- Bisa dipasang di hosting statis mana pun, tanpa server dan tanpa database.
+
+## 🛠 Teknologi
+
+| Bagian | Teknologi |
+|---|---|
+| Framework | Next.js 16 (static export) |
+| Bahasa | TypeScript |
+| Styling | Tailwind CSS v4 |
+| Animasi | CSS scroll-driven & Motion |
+| Font | Hanken Grotesk (self-hosted) |
+
+## 🚀 Menjalankan di lokal
 
 Butuh Node.js 20 atau lebih baru.
 
 ```bash
 npm install
-npm run dev        # buka http://localhost:3000
-npm run build      # menghasilkan folder out/ (siap diunggah)
-npx serve out      # mencoba hasil build secara lokal
+npm run dev      # buka http://localhost:3000
+npm run build    # bangun situs statis ke folder out/
+npm run start    # jalankan hasil build
+npm run typecheck
 ```
 
-## Cara mengubah isi website (tanpa admin)
+## 📍 Kontak
 
-Semua isi yang sering berubah ada di satu berkas: **`lib/data.ts`**.
+**Assa Bird Farm**
+Jl. Wonosobo - Purworejo No.45, Sidodadi, Kec. Sapuran, Kab. Wonosobo, Jawa Tengah 56373
 
-| Mau mengubah | Edit di `lib/data.ts` |
-|---|---|
-| Menambah burung | Tambah satu baris di daftar `rows` |
-| Menyembunyikan burung yang sudah terjual | Ubah `visible` menjadi `false` (atau hapus barisnya) |
-| Ganti foto | Simpan foto (WebP) di `public/foto/`, lalu tulis `"/foto/nama.webp"` |
-| Ulasan, prestasi, langkah, FAQ | Ubah teks atau foto di daftar masing-masing |
-| Nomor WhatsApp, alamat, jam buka | `lib/config.ts` |
+- Buka setiap hari, 06.00–22.00 WIB
+- WhatsApp: [0823 1483 8485](https://wa.me/6282314838485)
 
-Setelah mengubah, jalankan `npm run build` lalu unggah ulang isi folder `out/` (atau dorong ke Git bila memakai hosting yang otomatis membangun).
+---
 
-## Struktur
-
-| Berkas | Isi |
-|---|---|
-| `app/page.tsx` | Seluruh halaman (Tailwind), dirender statis saat build |
-| `app/globals.css` | Token desain (`@theme`), komponen kecil, dan motion berbasis CSS |
-| `app/layout.tsx` | Metadata SEO dan font Hanken Grotesk (`next/font`, dihosting sendiri) |
-| `components/` | `Navbar`, galeri (`BirdGallery`, `PrestasiGallery`, `TestimonialGallery`), `LeadForm`, `FloatingWA`, `MotionInit` |
-| `lib/config.ts`, `lib/data.ts` | Pengaturan situs dan isi (data contoh) |
-
-## Motion (ringan)
-
-- Muncul saat gulir: galeri memakai CSS transition + `IntersectionObserver`; `PrestasiGallery` memakai pustaka **motion** untuk drag dan animasi kartu, hanya `transform` dan `opacity`.
-- Hero (muncul berurutan, foto mengendap pelan), paralaks hero, dan bilah progres gulir: **CSS murni**, tanpa JavaScript.
-- Akordeon FAQ membuka halus lewat CSS di browser yang mendukung.
-- Semua motion mati otomatis bila pengguna memilih "kurangi gerakan".
-
-## Masih contoh
-
-Foto (Wikimedia Commons dan EOL, hanya prototipe), kode burung A01-A10, teks ulasan, dan galeri prestasi. Ganti sebelum diterbitkan. Setelah foto asli ada, kompres ke WebP (hero maks sekitar 150 KB, foto kartu sekitar 60 KB).
-
-## Menerbitkan
-
-Setelah domain dan hosting disepakati: unggah isi `out/` ke hosting statis (Vercel, Cloudflare Pages, Netlify, atau hosting biasa), isi `NEXT_PUBLIC_SITE_URL` dengan alamat asli, lalu daftarkan di Google Search Console dan buat Google Business Profile.
+> Catatan: foto dan sebagian data di repositori ini masih berupa contoh prototype. Konten asli akan diperbarui sebelum website diterbitkan.
