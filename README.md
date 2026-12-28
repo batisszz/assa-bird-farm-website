@@ -1,4 +1,4 @@
-# Assa Bird Farm 🐦
+# Assa Bird Farm 
 
 Website resmi **Assa Bird Farm** — penangkaran murai batu di Sapuran, Wonosobo, Jawa Tengah.
 
