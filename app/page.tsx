@@ -77,7 +77,7 @@ export default function Home() {
         {/* HERO (gaya Grostore) */}
         <section id="beranda" className="torn-bottom relative isolate flex min-h-[min(600px,calc(100svh-64px))] items-end overflow-hidden bg-green-900 pb-24 pt-12 text-white lg:min-h-[640px] lg:items-center lg:pb-[88px] lg:pt-16">
           <div className="hero-media absolute inset-x-0 -top-20 bottom-0 -z-20">
-            <img src={IMG.heroWide} srcSet={webpSet(IMG.heroWide, [960, 1280, 1600], 1920)} sizes="(min-width:1024px) 100vw, 900px" width={1280} height={853} alt="Murai batu koleksi Assa Bird Farm di Sapuran, Wonosobo" fetchPriority="high" className="size-full animate-settle object-cover object-[62%_40%]" />
+            <img src={IMG.heroWide} srcSet={webpSet(IMG.heroWide, [960, 1280, 1600], 1920)} sizes="(min-width:1024px) 100vw, 900px" width={1280} height={853} alt="Murai batu koleksi Assa Bird Farm di Sapuran, Wonosobo" fetchPriority="high" className="size-full animate-settle object-cover object-[62%_15%]" />
           </div>
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(0,58,11,.94),rgba(0,58,11,.6)_55%,rgba(0,58,11,.2))] lg:bg-[linear-gradient(90deg,rgba(0,58,11,.92),rgba(0,58,11,.66)_45%,rgba(0,58,11,.2))]" />
           <div className="wrap">
