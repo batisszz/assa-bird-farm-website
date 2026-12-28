@@ -29,8 +29,8 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body { @apply bg-white font-sans text-base leading-[1.65] text-ink-700 antialiased; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; overscroll-behavior: none; overflow-x: clip; }
+  body { @apply bg-white font-sans text-base leading-[1.65] text-ink-700 antialiased; overscroll-behavior: none; overflow-x: clip; }
   img { @apply block max-w-full; }
   h1, h2, h3 { @apply text-balance text-ink-950; letter-spacing: -.025em; }
   p { text-wrap: pretty; }
@@ -52,6 +52,20 @@
   .arb { @apply grid size-12 cursor-pointer place-items-center rounded-full border-[1.5px] border-ink-950 bg-white text-ink-950 transition-[background-color,color,opacity] hover:enabled:bg-ink-950 hover:enabled:text-white disabled:cursor-default disabled:opacity-30; }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
+  .marquee-mask {
+    mask: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+    -webkit-mask: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+  }
+  .marquee-track { animation: marquee 32s linear infinite; }
+  .marquee-track.marquee-slow { animation-duration: 46s; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .reveal-grid { animation: reveal-grid .7s var(--ease-out-soft) backwards; }
+  @keyframes reveal-grid { from { opacity: 0; transform: translateY(24px); } }
+  @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+  .bento-prestasi { grid-auto-rows: calc((100vw - 52px) / 3); }
+  @media (min-width: 600px) { .bento-prestasi { grid-auto-rows: calc((100vw - 64px) / 4.5); } }
+  @media (min-width: 768px) { .bento-prestasi { grid-auto-rows: calc((100vw - 76px) / 6); } }
+  @media (min-width: 1280px) { .bento-prestasi { grid-auto-rows: 201px; } }
   .statement { background: linear-gradient(180deg, var(--color-ink-950), var(--color-ink-950) 60%, #8A8F82); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .torn-bottom::after, .torn-top::before {
     content: ""; position: absolute; left: 0; right: 0; height: 24px; background-size: 240px 24px; background-repeat: repeat-x; pointer-events: none;
@@ -64,6 +78,9 @@
 /* ---- Motion: ringan, hanya transform dan opacity ---- */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   [data-reveal]:not([data-revealed]) { opacity: 0; transform: translateY(24px); }
+  [data-reveal] {
+    transition: opacity .7s var(--ease-out-soft) var(--reveal-delay, 0ms), transform .7s var(--ease-out-soft) var(--reveal-delay, 0ms);
+  }
 }
 
 /* Paralaks hero dan bilah progres gulir: CSS murni (tanpa JavaScript), hanya di browser yang mendukung */

@@ -1,12 +1,11 @@
 // DATA CONTOH. Di tahap berikutnya diganti dengan data dari database (Supabase) yang diisi lewat panel admin.
-const WM = "https://upload.wikimedia.org/wikipedia/commons/thumb/";
-const male = (w: number) => `${WM}9/98/Copsychus_malabaricus_male_-_Khao_Yai.jpg/${w}px-Copsychus_malabaricus_male_-_Khao_Yai.jpg`;
-const female = (w: number) => `${WM}0/0f/Copsychus_malabaricus_-_Khao_Yai.jpg/${w}px-Copsychus_malabaricus_-_Khao_Yai.jpg`;
-const E1 = "https://beta-repo.eol.org/data/media/d5/a7/8e/509.22a319fd7a59b91ebbaa6b5e05681373.580x360.jpg";
-const E2 = "https://beta-repo.eol.org/data/media/e9/1b/b6/509.fc1a3b706aaf2a9d736576805330eabc.580x360.jpg";
-export const IMG = { heroWide: male(1280), male500: male(500), female500: female(500), female960: female(960), thumbs: [male(330), female(330), E1], e1: E1, e2: E2 };
-const pool = [IMG.male500, IMG.female500, E1, E2];
-const pos = ["50% 40%", "30% 50%", "70% 45%"];
+const B = "/images/birds/";
+export const IMG = {
+  heroWide: "/images/hero.webp",
+  about: "/images/about.webp",
+  thumbs: [`${B}a04.webp`, `${B}a05.webp`, `${B}a08.webp`],
+};
+const pos = ["50% 45%", "50% 40%", "50% 50%", "50% 42%"];
 
 export type Bird = { id: string; code: string; phase: string; sex: string; ring: boolean; lineage: string; image: string; pos: string; visible: boolean };
 const rows: [string, string, string][] = [
@@ -14,7 +13,7 @@ const rows: [string, string, string][] = [
   ["A06", "Remaja", "Jantan"], ["A07", "Anakan", "Betina"], ["A08", "Burung jadi", "Jantan"], ["A09", "Remaja", "Jantan"], ["A10", "Anakan", "Jantan"],
 ];
 export const birds: Bird[] = rows.map(([code, phase, sex], i) => ({
-  id: code, code, phase, sex, ring: true, lineage: "Trah dari indukan sendiri", image: pool[i % 4], pos: pos[i % 3], visible: true,
+  id: code, code, phase, sex, ring: true, lineage: "Trah dari indukan sendiri", image: `${B}a${String(i + 1).padStart(2, "0")}.webp`, pos: pos[i % 4], visible: true,
 }));
 
 export const reviews: string[] = [
@@ -29,12 +28,14 @@ export const reviews: string[] = [
   "Kandangnya bersih dan burungnya aktif. Dijelaskan juga cara merawat di rumah.",
   "Anakan yang saya beli cepat beradaptasi dan mulai berkicau.",
 ];
-export const achievements = Array.from({ length: 9 }, (_, i) => ({ id: i, image: pool[(i + 1) % 4], pos: pos[i % 3], alt: "Foto prestasi lomba (contoh)" }));
+export const achievements = Array.from({ length: 9 }, (_, i) => ({
+  id: i, image: `/images/prestasi/${String(i + 1).padStart(2, "0")}.webp`, pos: pos[i % 3], alt: "Murai batu Assa Bird Farm",
+}));
 export const steps = [
-  { n: 1, t: "Memilih indukan", d: "Indukan dipilih dari burung sehat dengan suara dan mental yang baik.", img: IMG.male500 },
-  { n: 3, t: "Melatih mental dan suara", d: "Burung dibiasakan agar tenang, berani, dan rajin berkicau.", img: E1 },
-  { n: 2, t: "Merawat anakan", d: "Anakan dipantau sejak menetas dengan pakan dan kandang yang bersih.", img: IMG.female500 },
-  { n: 4, t: "Memeriksa kondisi", d: "Kondisi burung dicek sebelum diserahkan kepada pembeli.", img: E2 },
+  { n: 1, t: "Memilih indukan", d: "Indukan dipilih dari burung sehat dengan suara dan mental yang baik.", img: "/images/steps/step-1.webp", pos: "50% 50%", variants: [320], w: 450 },
+  { n: 3, t: "Melatih mental dan suara", d: "Burung dibiasakan agar tenang, berani, dan rajin berkicau.", img: "/images/steps/step-3.webp", pos: "10% 50%", variants: [320, 480, 640], w: 900 },
+  { n: 2, t: "Merawat anakan", d: "Anakan dipantau sejak menetas dengan pakan dan kandang yang bersih.", img: "/images/steps/step-2.webp", pos: "50% 50%", variants: [320, 480, 640], w: 900 },
+  { n: 4, t: "Memeriksa kondisi", d: "Kondisi burung dicek sebelum diserahkan kepada pembeli.", img: "/images/steps/step-4.webp", pos: "50% 50%", variants: [320, 480, 640], w: 900 },
 ];
 export const faqs: [string, string][] = [
   ["Apakah harga bisa dilihat di website?", "Harga ditanyakan langsung lewat WhatsApp karena stok dan kondisi burung selalu berubah."],
