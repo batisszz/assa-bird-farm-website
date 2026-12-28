@@ -6,7 +6,7 @@ Lebih dari 5 tahun beternak murai batu dari indukan sendiri dengan trah yang jel
 
 ![Assa Bird Farm](public/og.jpg)
 
-## ✨ Yang ada di website
+## Yang ada di website
 
 - **Koleksi burung** — galeri murai batu dengan foto beresolusi adaptif dan tampilan foto lebih besar.
 - **Tentang kandang** — cerita singkat penangkaran yang dikelola Bapak Prastyono bersama keluarga.
@@ -17,7 +17,7 @@ Lebih dari 5 tahun beternak murai batu dari indukan sendiri dengan trah yang jel
 - **Form cepat** — isi nama, alamat, dan minat, lalu otomatis diarahkan ke chat WhatsApp.
 - **Tombol WhatsApp** — selalu tersedia di semua halaman.
 
-## 📱 Nyaman di semua perangkat
+## Nyaman di semua perangkat
 
 - Tampilan responsif untuk HP, tablet, dan desktop.
 - Navigasi menu mobile yang aksesibel dan mudah ditutup.
@@ -26,7 +26,7 @@ Lebih dari 5 tahun beternak murai batu dari indukan sendiri dengan trah yang jel
 - SEO lengkap: metadata, Open Graph, sitemap, robots.txt, JSON-LD, dan manifest PWA.
 - Bisa dipasang di hosting statis mana pun, tanpa server dan tanpa database.
 
-## 🛠 Teknologi
+## Teknologi
 
 | Bagian | Teknologi |
 |---|---|
@@ -36,19 +36,8 @@ Lebih dari 5 tahun beternak murai batu dari indukan sendiri dengan trah yang jel
 | Animasi | CSS scroll-driven & Motion |
 | Font | Hanken Grotesk (self-hosted) |
 
-## 🚀 Menjalankan di lokal
 
-Butuh Node.js 20 atau lebih baru.
-
-```bash
-npm install
-npm run dev      # buka http://localhost:3000
-npm run build    # bangun situs statis ke folder out/
-npm run start    # jalankan hasil build
-npm run typecheck
-```
-
-## 📍 Kontak
+## Kontak
 
 **Assa Bird Farm**
 Jl. Wonosobo - Purworejo No.45, Sidodadi, Kec. Sapuran, Kab. Wonosobo, Jawa Tengah 56373
