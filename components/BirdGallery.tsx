@@ -1,22 +1,17 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Bird } from "@/lib/data";
 import { webpSet } from "@/lib/img";
 
 export default function BirdGallery({ birds }: { birds: Bird[] }) {
   const [active, setActive] = useState<Bird | null>(null);
   const [all, setAll] = useState(false);
+  const dlgRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (!active) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setActive(null); };
-    addEventListener("keydown", onKey);
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    return () => {
-      removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = prev;
-    };
+    const d = dlgRef.current; if (!d) return;
+    if (active && !d.open) d.showModal();
+    if (!active && d.open) d.close();
   }, [active]);
 
   const card = (b: Bird, dup = false, i = 0) => (
@@ -67,31 +62,33 @@ export default function BirdGallery({ birds }: { birds: Bird[] }) {
         </button>
       </div>
 
-      {active && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Foto Murai batu #${active.code}`}
-          className="fixed inset-0 z-50 grid place-items-center bg-ink-950/90 p-4 backdrop-blur-sm sm:p-8"
-          onClick={() => setActive(null)}>
-          <button
-            type="button"
-            autoFocus
-            aria-label="Tutup foto"
-            onClick={() => setActive(null)}
-            className="absolute right-4 top-4 grid size-11 cursor-pointer place-items-center rounded-full bg-white/10 text-2xl leading-none text-white transition-colors hover:bg-white/20 sm:right-6 sm:top-6">
-            ×
-          </button>
-          <figure className="flex max-h-full max-w-full flex-col items-center gap-3" onClick={(e) => e.stopPropagation()}>
-            <img
-              src={active.image}
-              alt={`Murai batu #${active.code} — ${active.phase} ${active.sex}, trah indukan sendiri`}
-              className="max-h-[82vh] max-w-[92vw] rounded-2xl bg-mint-200 object-contain shadow-float sm:max-w-[min(90vw,960px)]"
-            />
-            <figcaption className="text-sm font-medium text-white/80">Murai batu #{active.code}</figcaption>
-          </figure>
-        </div>
-      )}
+      <dialog
+        ref={dlgRef}
+        aria-label={active ? `Foto Murai batu #${active.code}` : "Foto Murai batu"}
+        onClose={() => setActive(null)}
+        onClick={(e) => { if (e.target === e.currentTarget) setActive(null); }}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-auto bg-ink-950/90 p-4 backdrop-blur-sm sm:p-8"
+      >
+        {active && (
+          <div className="flex min-h-full items-center justify-center">
+            <button
+              type="button"
+              aria-label="Tutup foto"
+              onClick={() => setActive(null)}
+              className="absolute right-4 top-4 grid size-11 cursor-pointer place-items-center rounded-full bg-white/10 text-2xl leading-none text-white transition-colors hover:bg-white/20 sm:right-6 sm:top-6">
+              ×
+            </button>
+            <figure className="flex max-h-full max-w-full flex-col items-center gap-3">
+              <img
+                src={active.image}
+                alt={`Murai batu #${active.code} — ${active.phase} ${active.sex}, trah indukan sendiri`}
+                className="max-h-[82vh] max-w-[92vw] rounded-2xl bg-mint-200 object-contain shadow-float sm:max-w-[min(90vw,960px)]"
+              />
+              <figcaption className="text-sm font-medium text-white/80">Murai batu #{active.code}</figcaption>
+            </figure>
+          </div>
+        )}
+      </dialog>
     </>
   );
 }

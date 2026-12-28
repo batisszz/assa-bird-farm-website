@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import WaLink from "./WaLink";
 import { Icon } from "./Sprite";
 import { MSG } from "@/lib/config";
 import { webpSet } from "@/lib/img";
+import { lightDismiss } from "@/lib/dialog";
 
 const links = [["beranda", "Beranda"], ["tentang", "Tentang"], ["burung", "Burung"], ["prestasi", "Prestasi"], ["testimoni", "Testimoni"], ["lokasi", "Lokasi"], ["faq", "FAQ"]];
 const spyIds = ["beranda", "tentang", "burung", "prestasi", "testimoni", "lokasi", "faq"];
@@ -12,6 +13,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("beranda");
+  const dlgRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     let raf = 0;
@@ -38,11 +40,15 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    addEventListener("keydown", onKey);
-    return () => removeEventListener("keydown", onKey);
+    const d = dlgRef.current; if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
   }, [open]);
+
+  useEffect(() => {
+    const d = dlgRef.current; if (!d) return;
+    return lightDismiss(d);
+  }, []);
 
   useEffect(() => {
     const mq = matchMedia("(min-width: 1024px)");
@@ -83,19 +89,15 @@ export default function Navbar() {
         </div>
       </header>
 
-      <div className={`fixed inset-x-0 bottom-0 top-16 z-[19] lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open} inert={!open}>
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-label="Tutup menu"
-          onClick={() => setOpen(false)}
-          className={`absolute inset-0 cursor-default bg-ink-950/45 backdrop-blur-[3px] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
-        />
-        <nav
-          id="menu-mobile"
-          aria-label="Menu mobile"
-          className={`absolute inset-x-3 top-2 origin-top rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,var(--color-green-900),#002908)] p-3 text-white shadow-float transition-[transform,opacity] duration-300 ease-[var(--ease-out-soft)] ${open ? "translate-y-0 scale-100 opacity-100" : "-translate-y-3 scale-[.97] opacity-0"}`}
-        >
+      <dialog
+        ref={dlgRef}
+        id="menu-mobile"
+        {...({ closedby: "any" } as any)}
+        onClose={() => setOpen(false)}
+        aria-label="Menu mobile"
+        className="menu-dialog fixed inset-x-3 top-16 bottom-auto m-0 max-h-[calc(100dvh-5rem)] w-auto max-w-none overflow-y-auto rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,var(--color-green-900),#002908)] p-3 text-white shadow-float backdrop:bg-ink-950/45 backdrop:backdrop-blur-[3px] lg:hidden"
+      >
+        <nav aria-label="Menu mobile">
           <div className="flex flex-col">
             {links.map(([id, t], i) => (
               <a
@@ -103,8 +105,7 @@ export default function Navbar() {
                 href={`#${id}`}
                 onClick={() => setOpen(false)}
                 aria-current={active === id ? "true" : undefined}
-                style={{ transitionDelay: open ? `${70 + i * 35}ms` : "0ms" }}
-                className={`group flex items-center gap-3 rounded-2xl px-4 py-3 text-[18px] font-medium transition-[opacity,transform,background-color,color] duration-300 ease-[var(--ease-out-soft)] ${open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"} ${active === id ? "bg-mint-200 text-green-900" : "text-white/90 hover:bg-white/10"}`}
+                className={`group flex items-center gap-3 rounded-2xl px-4 py-3 text-[18px] font-medium transition-colors ${active === id ? "bg-mint-200 text-green-900" : "text-white/90 hover:bg-white/10"}`}
               >
                 <span className={`w-5 text-[11px] font-semibold tabular-nums ${active === id ? "text-green-700/70" : "text-mint-200/50"}`}>{String(i + 1).padStart(2, "0")}</span>
                 <span>{t}</span>
@@ -115,7 +116,7 @@ export default function Navbar() {
             ))}
           </div>
         </nav>
-      </div>
+      </dialog>
     </>
   );
 }

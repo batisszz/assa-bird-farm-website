@@ -20,7 +20,7 @@ export default function LeadForm() {
       }}
     >
       <label className="grid gap-1.5 text-sm font-semibold text-ink-950">Nama<input className={input} type="text" name="nama" required autoComplete="name" /></label>
-      <label className="grid gap-1.5 text-sm font-semibold text-ink-950">Alamat<input className={input} type="text" name="alamat" required placeholder="Kecamatan atau kota" /></label>
+      <label className="grid gap-1.5 text-sm font-semibold text-ink-950">Alamat<input className={input} type="text" name="alamat" required autoComplete="address-level2" placeholder="Kecamatan atau kota" /></label>
       <fieldset className="border-0 p-0">
         <legend className="mb-1.5 text-sm font-semibold text-ink-950">Minat</legend>
         <div className="flex flex-wrap gap-2">

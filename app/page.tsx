@@ -106,7 +106,7 @@ export default function Home() {
           <div className="grid gap-7 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-14">
             <img {...{ [R]: "" }} src={IMG.about} srcSet={webpSet(IMG.about, [480, 800], 926)} sizes="(min-width:1024px) 710px, calc(100vw - 40px)" width={926} height={835} alt="Murai batu dari penangkaran Assa Bird Farm, Sapuran, Wonosobo" loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-[28px] bg-mint-200 object-cover" />
             <div {...{ [R]: "" }}>
-              <h3 className="text-[22px] font-semibold">Tentang kami</h3>
+              <h2 className="text-[22px] font-semibold">Tentang kami</h2>
               <div className="mt-3.5 max-w-[62ch] space-y-4 text-justify">
                 <p>Berawal dari hobi dan ketekunan belajar langsung di lapangan, Assa Bird Farm telah tumbuh selama lebih dari 5 tahun menjadi penangkaran burung Murai Batu terpercaya di Sapuran, Wonosobo. Dari yang semula hanya hobi rumahan, kini Assa Bird Farm berkembang dengan deretan kandang ternak aktif yang terawat.</p>
                 <p>Seluruh burung yang kami hadirkan berasal dari indukan sendiri dengan trah dan silsilah yang jelas dari generasi ke generasi. Bagi kami, kualitas tidak lahir secara kebetulan—mulai dari pemilihan indukan hingga perawatan harian, semuanya ditangani langsung oleh Bapak Prastyono bersama keluarga.</p>
@@ -128,6 +128,7 @@ export default function Home() {
         </section>
 
         <section className="wrap">
+          <h2 className="sr-only">Keunggulan kami</h2>
           <div className="grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-0" data-reveal-group>
             {perks.map(([ic, t, d], i) => (
               <div key={i} {...{ [R]: "" }} className="grid grid-cols-[36px_1fr] gap-x-4 gap-y-0.5 border-t border-line py-6 lg:block lg:border-t-0 lg:border-l lg:px-7 lg:py-1 lg:first:border-l-0 lg:first:pl-0">
@@ -238,11 +239,11 @@ export default function Home() {
         <div className="wrap">
           <p className="max-w-[36ch]">Penangkaran murai batu di Sapuran, Wonosobo. Trah jelas dari indukan sendiri.</p>
           <div aria-hidden="true" {...{ [R]: "" }} className="mt-11 select-none whitespace-nowrap bg-[linear-gradient(180deg,rgba(255,255,255,.2)_0%,rgba(255,255,255,.1)_45%,#0E0F08_95%)] bg-clip-text text-[min(21vw,270px)] font-semibold leading-[.85] tracking-[-.04em] text-transparent">ASSA BF</div>
-          <div className="mt-12 grid grid-cols-2 gap-7 lg:grid-cols-4 [&_a]:block [&_a]:py-0.5 [&_a]:text-[15px] [&_a]:transition-colors [&_a:hover]:text-white [&_h4]:mb-2.5 [&_h4]:font-semibold [&_h4]:text-white">
-            <div><h4>Menu</h4><a href="#tentang">Tentang</a><a href="#burung">Burung</a><a href="#testimoni">Testimoni</a></div>
-            <div><h4>Burung</h4><a href="#burung">Katalog</a><a href="#prestasi">Prestasi</a><a href="#faq">FAQ</a></div>
-            <div><h4>Lokasi</h4><a href="#lokasi">Jl. Wonosobo - Purworejo No.45, Sapuran</a><a href="#lokasi">Buka {SITE.hours}</a></div>
-            <div><h4>Kontak</h4><a href={`https://wa.me/${SITE.phone}`}>{SITE.phoneLabel}</a><WaLink message={MSG.hello}>WhatsApp</WaLink></div>
+          <div className="mt-12 grid grid-cols-2 gap-7 lg:grid-cols-4 [&_a]:block [&_a]:py-0.5 [&_a]:text-[15px] [&_a]:transition-colors [&_a:hover]:text-white [&_h3]:mb-2.5 [&_h3]:font-semibold [&_h3]:text-white">
+            <div><h3>Menu</h3><a href="#tentang">Tentang</a><a href="#burung">Burung</a><a href="#testimoni">Testimoni</a></div>
+            <div><h3>Burung</h3><a href="#burung">Katalog</a><a href="#prestasi">Prestasi</a><a href="#faq">FAQ</a></div>
+            <div><h3>Lokasi</h3><a href="#lokasi">Jl. Wonosobo - Purworejo No.45, Sapuran</a><a href="#lokasi">Buka {SITE.hours}</a></div>
+            <div><h3>Kontak</h3><a href={`https://wa.me/${SITE.phone}`}>{SITE.phoneLabel}</a><WaLink message={MSG.hello}>WhatsApp</WaLink></div>
           </div>
           <div className="mt-7 border-t border-white/10 pt-5 text-sm">© 2026 {SITE.name}</div>
         </div>

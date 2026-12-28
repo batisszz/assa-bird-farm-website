@@ -34,12 +34,12 @@ Setelah mengubah, jalankan `npm run build` lalu unggah ulang isi folder `out/` (
 | `app/page.tsx` | Seluruh halaman (Tailwind), dirender statis saat build |
 | `app/globals.css` | Token desain (`@theme`), komponen kecil, dan motion berbasis CSS |
 | `app/layout.tsx` | Metadata SEO dan font Hanken Grotesk (`next/font`, dihosting sendiri) |
-| `components/` | `Navbar`, `Expandable` (carousel dan "Lihat semua"), `LeadForm`, `FloatingWA`, `MotionInit` |
+| `components/` | `Navbar`, galeri (`BirdGallery`, `PrestasiGallery`, `TestimonialGallery`), `LeadForm`, `FloatingWA`, `MotionInit` |
 | `lib/config.ts`, `lib/data.ts` | Pengaturan situs dan isi (data contoh) |
 
 ## Motion (ringan)
 
-- Muncul saat gulir: pustaka **motion** (`motion/mini` sekitar 2,5 KB plus `inView`), hanya `transform` dan `opacity`.
+- Muncul saat gulir: galeri memakai CSS transition + `IntersectionObserver`; `PrestasiGallery` memakai pustaka **motion** untuk drag dan animasi kartu, hanya `transform` dan `opacity`.
 - Hero (muncul berurutan, foto mengendap pelan), paralaks hero, dan bilah progres gulir: **CSS murni**, tanpa JavaScript.
 - Akordeon FAQ membuka halus lewat CSS di browser yang mendukung.
 - Semua motion mati otomatis bila pengguna memilih "kurangi gerakan".

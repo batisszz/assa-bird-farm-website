@@ -1,0 +1,39 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/1ua2kfq9s-me6.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:I[97367,["$2"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$2"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$2"],"$11"]
+:HL["/_next/static/chunks/2lyryymp6ti73.css","style"]
+6:X
+9:X
+9:C
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:t:t:d:r:props:children:1:props:children:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$6"}}]]
+7:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2lyryymp6ti73.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1ua2kfq9s-me6.js","async":true}]],["$","html",null,{"lang":"id","className":"dWcE-G_variable","children":["$","body",null,{"children":[["$","div",null,{"className":"progress fixed inset-x-0 top-0 z-30 h-[3px] origin-left bg-green-700","aria-hidden":"true"}],["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#003A0B"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Assa Bird Farm | Penangkaran Murai Batu Wonosobo"}],["$","meta","1",{"name":"description","content":"Penangkaran murai batu di Sapuran, Wonosobo. Trah jelas dari indukan sendiri, bisa dilihat langsung di kandang. Chat WhatsApp untuk info burung."}],["$","meta","2",{"name":"application-name","content":"Assa Bird Farm"}],["$","link","3",{"rel":"author","href":"/"}],["$","meta","4",{"name":"author","content":"Assa Bird Farm"}],["$","link","5",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","6",{"name":"keywords","content":"penangkaran murai batu Wonosobo,jual murai batu Wonosobo,murai batu Sapuran,burung murai batu Jawa Tengah,anakan murai batu Wonosobo,indukan murai batu trah jelas,Assa Bird Farm"}],["$","meta","7",{"name":"creator","content":"Assa Bird Farm"}],["$","meta","8",{"name":"publisher","content":"Assa Bird Farm"}],["$","meta","9",{"name":"robots","content":"index, follow"}],["$","meta","10",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","11",{"name":"category","content":"Hewan Peliharaan"}],["$","link","12",{"rel":"canonical","href":"http://localhost:3000"}],["$","link","13",{"rel":"alternate","hrefLang":"id-ID","href":"http://localhost:3000"}],["$","meta","14",{"name":"format-detection","content":"telephone=no, address=no, email=no"}],["$","meta","15",{"property":"og:title","content":"Assa Bird Farm | Penangkaran Murai Batu Wonosobo"}],["$","meta","16",{"property":"og:description","content":"Penangkaran murai batu di Sapuran, Wonosobo. Trah jelas dari indukan sendiri, bisa dilihat langsung di kandang. Chat WhatsApp untuk info burung."}],["$","meta","17",{"property":"og:url","content":"http://localhost:3000"}],["$","meta","18",{"property":"og:site_name","content":"Assa Bird Farm"}],["$","meta","19",{"property":"og:locale","content":"id_ID"}],["$","meta","20",{"property":"og:image","content":"http://localhost:3000/og.jpg"}],["$","meta","21",{"property":"og:image:width","content":"1200"}],["$","meta","22",{"property":"og:image:height","content":"630"}],["$","meta","23",{"property":"og:image:alt","content":"Assa Bird Farm — Penangkaran Murai Batu di Sapuran, Wonosobo"}],"$L13","$L14","$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d"]}]}],null]}],"$L1e"]}],"p":"$@1f","v":null,"s":"$6"}},"a":"$@20","u":"$@21","b":"tHSZpW-qXiibY3F025sNW"}
+22:I[27201,["$2"],"IconMark"]
+d:null
+13:["$","meta","24",{"property":"og:type","content":"website"}]
+14:["$","meta","25",{"name":"twitter:card","content":"summary_large_image"}]
+15:["$","meta","26",{"name":"twitter:title","content":"Assa Bird Farm | Penangkaran Murai Batu Wonosobo"}]
+16:["$","meta","27",{"name":"twitter:description","content":"Penangkaran murai batu di Sapuran, Wonosobo. Trah jelas dari indukan sendiri, bisa dilihat langsung di kandang. Chat WhatsApp untuk info burung."}]
+17:["$","meta","28",{"name":"twitter:image","content":"http://localhost:3000/og.jpg"}]
+18:["$","link","29",{"rel":"shortcut icon","href":"/favicon.ico"}]
+19:["$","link","30",{"rel":"icon","href":"/favicon.ico","sizes":"any"}]
+1a:["$","link","31",{"rel":"icon","href":"/icon-192.png","type":"image/png","sizes":"192x192"}]
+1b:["$","link","32",{"rel":"icon","href":"/icon-512.png","type":"image/png","sizes":"512x512"}]
+1c:["$","link","33",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180","type":"image/png"}]
+1d:["$","$L22","34",{}]
+1e:["$","meta",null,{"name":"next-size-adjust","content":""}]
+6:300
+21:true
+6:C
+20:0
+8:"$undefined"
+5:"$undefined"
+1f:"$undefined"
+e:"$undefined"

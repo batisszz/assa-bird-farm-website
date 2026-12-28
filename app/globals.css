@@ -24,7 +24,7 @@
   --ease-out-soft: cubic-bezier(.2, .7, .2, 1);
   --animate-rise: rise .7s var(--ease-out-soft) both;
   --animate-settle: settle 1.8s ease-out both;
-  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes rise { from { transform: translateY(12px); } }
   @keyframes settle { from { transform: scale(1.08); } }
 }
 
@@ -58,6 +58,7 @@
   }
   .marquee-track { animation: marquee 32s linear infinite; }
   .marquee-track.marquee-slow { animation-duration: 46s; }
+  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
   @keyframes marquee { to { transform: translateX(-50%); } }
   .reveal-grid { animation: reveal-grid .7s var(--ease-out-soft) backwards; }
   @keyframes reveal-grid { from { opacity: 0; transform: translateY(24px); } }
@@ -74,6 +75,17 @@
   .torn-bottom::after { bottom: -1px; }
   .torn-top::before { top: -1px; transform: scaleY(-1); }
 }
+
+/* Modal native: cegah scroll chaining ke halaman di belakang (wajib untuk dialog:modal + backdrop) */
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+
+/* Drawer menu native: animasi masuk/keluar dengan display/overlay allow-discrete */
+.menu-dialog {
+  transition: opacity .3s var(--ease-out-soft), transform .3s var(--ease-out-soft), overlay .3s allow-discrete, display .3s allow-discrete;
+}
+.menu-dialog:not([open]) { opacity: 0; transform: translateY(-12px) scale(.97); }
+@starting-style { .menu-dialog[open] { opacity: 0; transform: translateY(-12px) scale(.97); } }
 
 /* ---- Motion: ringan, hanya transform dan opacity ---- */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
